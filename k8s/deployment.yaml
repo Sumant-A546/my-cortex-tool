@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-cortex-tool
+  labels:
+    app: my-cortex-tool
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-cortex-tool
+  template:
+    metadata:
+      labels:
+        app: my-cortex-tool
+    spec:
+      containers:
+        - name: my-cortex-tool
+          image: my-cortex-tool:latest
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
